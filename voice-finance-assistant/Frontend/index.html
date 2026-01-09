@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voice Finance Assistant — Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="scene" aria-hidden="true">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+      <div class="shape s4"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">💬</div>
+        <div class="title">Voice Finance Assistant</div>
+      </div>
+      <div class="subtitle">Hands-free access to demo finance APIs</div>
+    </header>
+
+    <main class="container">
+      <section class="left">
+        <div class="card mic-card" data-tilt>
+          <div class="mic-wrap">
+            <div class="mic-3d" aria-hidden="false">
+              <button id="mic-btn" class="mic-btn" aria-label="Start voice input">
+                <svg class="mic-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2z"></path></svg>
+                <span class="mic-label">Speak</span>
+                <span class="mic-ring"></span>
+              </button>
+            </div>
+            <button id="stop-btn" class="stop-btn hidden" aria-label="Stop assistant" title="Stop assistant">⏹ Stop</button>
+            <div id="status" class="status">Idle</div>
+          </div>
+
+          <div class="transcript" id="transcript">Transcript will appear here...</div>
+
+          <div class="examples">
+            <small>Try: </small>
+            <button class="example-btn">What is my balance?</button>
+            <button class="example-btn">Show my last 3 transactions</button>
+            <button class="example-btn">How much did I spend this month?</button>
+            <button class="example-btn">Any bills due?</button>
+            <div style="margin-top:12px">
+              <button id="enroll-btn" class="enroll-btn">Enroll Voice</button>
+              <small style="display:block;margin-top:6px;color:#666">Click to record and enroll your voiceprint (1 sample)</small>
+              <button id="record-btn" class="record-btn" style="margin-top:8px">Record (Multi-Sample)</button>
+              <small style="display:block;margin-top:6px;color:#666">Record multiple samples for stronger voice authentication</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="card response-card">
+          <h3>Assistant Response</h3>
+          <div id="response-text" class="response-text">Responses from the assistant will appear here and be spoken aloud.</div>
+        </div>
+
+        <div class="card history-card">
+          <h4>History</h4>
+          <div id="log" class="log">No interactions yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Demo — <em>not production</em>. Replace auth & NLP when integrating into real systems.</footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
